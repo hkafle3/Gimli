@@ -138,6 +138,25 @@ a { color: inherit; text-decoration: none; }
   transition: background .3s ease, transform .3s ease;
 }
 .pill:hover { background: rgba(70, 105, 125, 0.45); transform: translateY(-1px); }
+/* Badge stays centred; the soon chip hangs off its right edge. */
+.badge-wrap { position: relative; display: inline-flex; }
+.soon-chip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
 /* App Store badge layout, in the same glass as the pill */
 .badge {
   gap: 12px;
@@ -145,6 +164,18 @@ a { color: inherit; text-decoration: none; }
   border-radius: 16px;
   line-height: 1;
 }
+.badge { position: relative; overflow: hidden; }
+.badge::after {
+  content: "";
+  position: absolute;
+  left: 18px; right: 18px; bottom: 6px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.85);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.badge:hover::after, .badge:focus-visible::after { transform: scaleX(1); }
 .apple { width: 26px; height: 30px; fill: currentColor; flex: none; }
 .badge-text { display: flex; flex-direction: column; gap: 3px; text-align: left; }
 .badge-text small { font-size: 12px; letter-spacing: 0.02em; opacity: 0.9; }
@@ -253,16 +284,11 @@ body.about main { justify-content: center; }
 body.about .how { width: 100%; padding-top: 4vh; }
 
 .topbar { padding: 24px 5vw 0; }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 26px;
-  font-weight: 200;
-  letter-spacing: 0.01em;
-  color: var(--text);
-}
-.brand svg { width: 16px; height: 22px; fill: currentColor; }
+.brand { display: inline-block; color: var(--text); }
+/* Same hand-drawn wordmark as the home page, small. Thicker strokes so it holds up at this size. */
+.brand svg { display: block; width: 120px; height: auto; overflow: visible; }
+.brand .strokes { fill: none; stroke: currentColor; stroke-width: 14; }
+.brand .axes use { fill: currentColor; animation: none; }
 
 /* ---------- Footer ---------- */
 footer {
@@ -275,6 +301,19 @@ footer {
 }
 footer nav { display: flex; gap: 36px; }
 footer a:hover { color: var(--text); }
+/* Hover: a thin line grows out from the middle of the link. */
+footer a { position: relative; }
+footer a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+footer a:hover::after, footer a:focus-visible::after { transform: scaleX(1); }
 .soon small {
   font-size: 11px;
   margin-left: 4px;
