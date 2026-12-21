@@ -28,3 +28,6 @@ ml/data/raw/*
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+
+# Local Claude Code config
+.claude/

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gimli — every rep, counted.</title>
+  <meta name="description" content="Gimli is a quiet sensor for the bar and an app for your phone. It recognises the lift, counts every rep and keeps your training log for you.">
+  <meta name="theme-color" content="#8fb0c4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+  </div>
+
+  <main>
+    <section class="hero">
+      <h1 class="wordmark">
+        <span class="sr-only">gimli</span>
+        <!-- Custom thin geometric lettering. The dots of both i's are small double-bit axe heads. -->
+        <svg viewBox="-12 14 462 256" aria-hidden="true" focusable="false">
+          <g class="strokes">
+            <!-- g -->
+            <circle cx="50" cy="150" r="50"/>
+            <path d="M100 100 V212 A46 46 0 0 1 10 228"/>
+            <!-- i -->
+            <path d="M145 100 V200"/>
+            <!-- m -->
+            <path d="M185 200 V100 M185 140 A40 40 0 0 1 265 140 V200 M265 140 A40 40 0 0 1 345 140 V200"/>
+            <!-- l -->
+            <path d="M385 20 V200"/>
+            <!-- i -->
+            <path d="M425 100 V200"/>
+          </g>
+          <g class="axes">
+            <use href="#axe" x="145" y="60"/>
+            <use href="#axe" x="425" y="60"/>
+          </g>
+          <defs>
+            <path id="axe" d="M-3 -4 C-8 -4.5 -11 -9 -12.5 -16 Q-23 0 -12.5 16 C-11 9 -8 4.5 -3 4 Z M3 -4 C8 -4.5 11 -9 12.5 -16 Q23 0 12.5 16 C11 9 8 4.5 3 4 Z M-3 -21 H3 V12 H-3 Z"/>
+          </defs>
+        </svg>
+        <span class="tuck" aria-hidden="true">every rep, counted.<br>nothing to tap.</span>
+      </h1>
+
+      <div class="hero-foot">
+        <a class="pill" href="#how">
+          <span class="ember" aria-hidden="true"></span>
+          Coming to iPhone
+        </a>
+        <p class="whisper">lift with intention.<br>we’ll keep the record.</p>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <p class="eyebrow">How it works</p>
+      <h2>The bar keeps the log,<br>so you don’t have to.</h2>
+
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <h3>Sense</h3>
+          <p>A small sensor rests on the barbell and feels each movement: the path, the tempo and the pause at the bottom.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Recognise</h3>
+          <p>Gimli learns the lift, whether it’s a bench, squat, deadlift or press, and counts your sets and reps on its own.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Reflect</h3>
+          <p>Your workout is already written when you leave the gym. Open the app and see your progress, not a spreadsheet.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="creed">
+      <p>Built for gyms that care how training <em>feels</em>.<br>
+        Designed for every lifter, from the first rep to the next PR.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Gimli</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/hkafle3/Gimli">GitHub</a>
+      <span class="soon">Paper <small>soon</small></span>
+    </nav>
+  </footer>
+</body>
+</html>
