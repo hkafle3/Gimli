@@ -29,6 +29,7 @@ struct SessionView: View {
             .padding(.vertical, 12)
         }
         .foregroundStyle(.white)
+        .preferredColorScheme(.dark)
         .sensoryFeedback(.increase, trigger: session.reps) { _, new in new > 0 }
         .sensoryFeedback(.success, trigger: session.loggedSets.count)
         .onAppear { session.start() }

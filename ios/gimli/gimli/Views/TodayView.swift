@@ -35,7 +35,7 @@ struct TodayView: View {
                             .padding(.vertical, 8)
                     }
                     .buttonStyle(.glassProminent)
-                    .tint(.gStone)
+                    .tint(Color(hex: 0x3D6580))
 
                     weekCard
 

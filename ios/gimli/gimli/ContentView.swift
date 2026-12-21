@@ -11,7 +11,7 @@ struct ContentView: View {
                 HistoryView()
             }
         }
-        .tint(.gStone)
+        .tint(.gMist)
     }
 }
 

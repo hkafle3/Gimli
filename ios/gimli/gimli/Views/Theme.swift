@@ -45,9 +45,9 @@ struct MistBackground: View {
     }
 
     private static let night: [Color] = [
-        .gNight, Color(hex: 0x2E4D63), .gNight,
+        Color(hex: 0x0F1519), Color(hex: 0x2E4D63), Color(hex: 0x0F1519),
         Color(hex: 0x2F5547), Color(hex: 0x3D6580), Color(hex: 0x2E4D63),
-        .gNight, Color(hex: 0x5A4A33), .gNight
+        Color(hex: 0x0F1519), Color(hex: 0x6B5A40), Color(hex: 0x0F1519)
     ]
 
     private static let day: [Color] = [
