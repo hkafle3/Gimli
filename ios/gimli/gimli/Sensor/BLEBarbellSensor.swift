@@ -37,6 +37,7 @@ final class BLEBarbellSensor: NSObject, BarbellSensor {
     @ObservationIgnored private var processor = MotionProcessor()
     @ObservationIgnored private var packetCount = 0
     @ObservationIgnored private var rateWindowStart = Date.now
+    @ObservationIgnored private var lastForwarded = Date.distantPast
 
     func start(onSample: @escaping (MotionSample) -> Void) {
         self.onSample = onSample
@@ -63,16 +64,23 @@ final class BLEBarbellSensor: NSObject, BarbellSensor {
 
     private func handle(packet: Data) {
         guard let reading = IMUReading(packet: packet) else { return }
-        latest = reading
+        // The filter sees every packet (~156/s from the prototype); the app gets ~30/s,
+        // which is plenty for counting reps and keeps the live line ~6 s long.
         latestHeight = processor.height(for: reading)
+        guard reading.time.timeIntervalSince(lastForwarded) >= 1.0 / 30 else { countPacket(at: reading.time); return }
+        lastForwarded = reading.time
+        latest = reading
         onSample?(MotionSample(time: reading.time, height: latestHeight))
+        countPacket(at: reading.time)
+    }
 
+    private func countPacket(at time: Date) {
         packetCount += 1
-        let elapsed = reading.time.timeIntervalSince(rateWindowStart)
+        let elapsed = time.timeIntervalSince(rateWindowStart)
         if elapsed >= 1 {
             packetsPerSecond = Int((Double(packetCount) / elapsed).rounded())
             packetCount = 0
-            rateWindowStart = reading.time
+            rateWindowStart = time
         }
     }
 }

@@ -46,6 +46,12 @@ The units are the BNO08x defaults; confirm them against the board's firmware whe
 The iOS app's real sensor should use the same name, UUID and packet so it can replace
 `MockBarbellSensor` (see `ios/gimli/gimli/Sensor/BarbellSensor.swift`).
 
+## Tested (21 Dec 2026)
+
+Read from a Mac over Bluetooth: connects as `BNO08X-Tracker`, about **156 readings per second**,
+quaternion length stays at 1.0 (valid orientation). Moving the board by hand gave linear
+acceleration up to about ±4 m/s² and rotation up to about ±2.4 rad/s.
+
 ## Run it
 
 ```bash
@@ -66,4 +72,4 @@ Record a set for training (writes `ml/data/raw/<timestamp>_<exercise>_<lifter>.c
 python record.py --exercise bench_press --lifter hardik --weight 135
 ```
 
-Press Ctrl+C to stop recording. macOS will ask to allow Bluetooth for Terminal the first time.
+Press Ctrl+C to stop recording. Run these from the Mac's **Terminal app**: macOS will ask to allow Bluetooth for Terminal the first time. (They can't use Bluetooth when started by Claude Code's own shell; macOS refuses it there.)
