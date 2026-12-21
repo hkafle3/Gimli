@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#6f8ea3"/>
-  <g fill="#fff" transform="translate(32 22) scale(1.15)">
-    <path d="M-3 -4 C-8 -4.5 -11 -9 -12.5 -16 Q-23 0 -12.5 16 C-11 9 -8 4.5 -3 4 Z M3 -4 C8 -4.5 11 -9 12.5 -16 Q23 0 12.5 16 C11 9 8 4.5 3 4 Z M-3 -21 H3 V12 H-3 Z"/>
+  <!-- mark spans x -23..23, y -21..40 (centre y 9.5); scaled and centred in the tile -->
+  <g fill="#fff" transform="translate(32 24.875) scale(0.75)">
+    <path d="M-3 -4 C-8 -4.5 -11 -9 -12.5 -16 Q-23 0 -12.5 16 C-11 9 -8 4.5 -3 4 Z M3 -4 C8 -4.5 11 -9 12.5 -16 Q23 0 12.5 16 C11 9 8 4.5 3 4 Z M-3 -21 H3 V40 H-3 Z"/>
   </g>
-  <rect x="29.5" y="32" width="5" height="22" fill="#fff"/>
 </svg>
