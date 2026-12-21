@@ -28,6 +28,12 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+/* Text highlight in the site's palette: mist by day, ember-tinted slate at night. */
+::selection { background: rgba(111, 142, 163, 0.35); color: inherit; }
+@media (prefers-color-scheme: dark) {
+  ::selection { background: rgba(217, 162, 94, 0.35); color: #fff; }
+}
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
