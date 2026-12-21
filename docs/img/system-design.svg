@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980" font-family="Georgia, serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4c6577"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a9a7b"/></marker>
+  </defs>
+  <rect width="1200" height="980" fill="#f7f6f2"/>
+  <text x="600" y="58" text-anchor="middle" font-size="34" fill="#22303a">How Gimli works</text>
+  <text x="600" y="94" text-anchor="middle" font-size="20" fill="#6b7780" font-style="italic">The bar senses the lift, the phone understands it, the cloud makes the models better.</text>
+
+  <!-- column headers -->
+  <g font-size="17" fill="#6f8ea3" letter-spacing="3" text-anchor="middle">
+    <text x="190" y="150">ON THE EQUIPMENT</text>
+    <text x="600" y="150">ON THE PHONE</text>
+    <text x="1010" y="150">IN THE CLOUD (LATER)</text>
+  </g>
+
+  <!-- column 1: equipment -->
+  <rect x="40" y="172" width="300" height="250" rx="22" fill="#ffffff" stroke="#6f8ea3" stroke-width="2.5"/>
+  <text x="190" y="210" text-anchor="middle" font-size="23" fill="#22303a">Barbell sensor</text>
+  <text x="190" y="236" text-anchor="middle" font-size="16" fill="#c07a4f" letter-spacing="2">MVP</text>
+  <!-- barbell drawing -->
+  <line x1="62" y1="300" x2="318" y2="300" stroke="#3b4650" stroke-width="7" stroke-linecap="round"/>
+  <rect x="82" y="262" width="16" height="76" rx="4" fill="#3b4650"/>
+  <rect x="100" y="272" width="12" height="56" rx="4" fill="#5d6a74"/>
+  <rect x="282" y="262" width="16" height="76" rx="4" fill="#3b4650"/>
+  <rect x="268" y="272" width="12" height="56" rx="4" fill="#5d6a74"/>
+  <rect x="230" y="286" width="30" height="28" rx="7" fill="#c07a4f"/>
+  <line x1="245" y1="286" x2="245" y2="262" stroke="#c07a4f" stroke-width="2"/>
+  <text x="245" y="256" text-anchor="middle" font-size="15" fill="#c07a4f">sensor at the collar</text>
+  <text x="190" y="372" text-anchor="middle" font-size="17" fill="#4a5660">One per bar, fixed by the gym.</text>
+  <text x="190" y="398" text-anchor="middle" font-size="17" fill="#4a5660">Motion + orientation, 100+ /s</text>
+
+  <rect x="40" y="446" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="190" y="486" text-anchor="middle" font-size="23" fill="#22303a">Dumbbell sensors</text>
+  <text x="190" y="512" text-anchor="middle" font-size="16" fill="#8a9a7b" letter-spacing="2">PHASE 2</text>
+  <text x="190" y="548" text-anchor="middle" font-size="17" fill="#4a5660">One in each handle, same chip</text>
+
+  <rect x="40" y="600" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="190" y="640" text-anchor="middle" font-size="23" fill="#22303a">Wrist band</text>
+  <text x="190" y="666" text-anchor="middle" font-size="16" fill="#8a9a7b" letter-spacing="2">PHASE 3</text>
+  <text x="190" y="702" text-anchor="middle" font-size="17" fill="#4a5660">Who is lifting, heart rate, machines</text>
+
+  <!-- arrows to phone -->
+  <path d="M340 297 C 380 297, 380 330, 418 330" fill="none" stroke="#4c6577" stroke-width="3" marker-end="url(#ah)"/>
+  <path d="M340 511 C 380 511, 380 470, 418 470" fill="none" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+  <path d="M340 665 C 380 665, 380 610, 418 610" fill="none" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+  <text x="380" y="282" text-anchor="middle" font-size="16" fill="#4c6577" font-style="italic">Bluetooth</text>
+
+  <!-- column 2: phone -->
+  <rect x="420" y="172" width="360" height="690" rx="46" fill="#1b2329"/>
+  <rect x="434" y="186" width="332" height="662" rx="34" fill="#22303a"/>
+  <rect x="560" y="198" width="80" height="18" rx="9" fill="#1b2329"/>
+  <text x="600" y="252" text-anchor="middle" font-size="22" fill="#e9eef1">Gimli app</text>
+  <g font-size="18">
+    <rect x="456" y="276" width="288" height="72" rx="14" fill="#2e3e49"/>
+    <text x="474" y="306" fill="#e9eef1">1  Receive</text>
+    <text x="474" y="332" fill="#a9b8c2" font-size="15">raw motion packets from the bar</text>
+    <rect x="456" y="362" width="288" height="72" rx="14" fill="#2e3e49"/>
+    <text x="474" y="392" fill="#e9eef1">2  Clean</text>
+    <text x="474" y="418" fill="#a9b8c2" font-size="15">filter noise, remove gravity, align axes</text>
+    <rect x="456" y="448" width="288" height="72" rx="14" fill="#2e3e49"/>
+    <text x="474" y="478" fill="#e9eef1">3  Find reps and sets</text>
+    <text x="474" y="504" fill="#a9b8c2" font-size="15">split the stream into each lift</text>
+    <rect x="456" y="534" width="288" height="72" rx="14" fill="#2e3e49"/>
+    <text x="474" y="564" fill="#e9eef1">4  Name the lift</text>
+    <text x="474" y="590" fill="#a9b8c2" font-size="15">squat, bench, deadlift, row, ...</text>
+    <rect x="456" y="620" width="288" height="72" rx="14" fill="#3a4a3c"/>
+    <text x="474" y="650" fill="#e9eef1">5  Read the form</text>
+    <text x="474" y="676" fill="#c3d0b5" font-size="15">bar path, tilt, tempo, speed loss</text>
+    <rect x="456" y="706" width="288" height="72" rx="14" fill="#2e3e49"/>
+    <text x="474" y="736" fill="#e9eef1">6  Show and save</text>
+    <text x="474" y="762" fill="#a9b8c2" font-size="15">live cues, history, progress</text>
+  </g>
+  <g stroke="#6f8ea3" stroke-width="2">
+    <line x1="600" y1="348" x2="600" y2="362"/><line x1="600" y1="434" x2="600" y2="448"/>
+    <line x1="600" y1="520" x2="600" y2="534"/><line x1="600" y1="606" x2="600" y2="620"/>
+    <line x1="600" y1="692" x2="600" y2="706"/>
+  </g>
+  <text x="600" y="818" text-anchor="middle" font-size="15" fill="#a9b8c2" font-style="italic">all of this runs on the phone, offline</text>
+
+  <!-- column 3: cloud -->
+  <rect x="860" y="172" width="300" height="150" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="1010" y="212" text-anchor="middle" font-size="23" fill="#22303a">Training data</text>
+  <text x="1010" y="248" text-anchor="middle" font-size="17" fill="#4a5660">Labelled sets, shared</text>
+  <text x="1010" y="272" text-anchor="middle" font-size="17" fill="#4a5660">only with consent</text>
+  <text x="1010" y="298" text-anchor="middle" font-size="17" fill="#4a5660">and without names</text>
+
+  <rect x="860" y="352" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="1010" y="392" text-anchor="middle" font-size="23" fill="#22303a">Model training</text>
+  <text x="1010" y="428" text-anchor="middle" font-size="17" fill="#4a5660">Better lift and form models,</text>
+  <text x="1010" y="452" text-anchor="middle" font-size="17" fill="#4a5660">sent back to every phone</text>
+
+  <rect x="860" y="512" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
+  <text x="1010" y="552" text-anchor="middle" font-size="23" fill="#22303a">Gym dashboard</text>
+  <text x="1010" y="588" text-anchor="middle" font-size="17" fill="#4a5660">Equipment use, member</text>
+  <text x="1010" y="612" text-anchor="middle" font-size="17" fill="#4a5660">activity, trainer view</text>
+
+  <rect x="860" y="672" width="300" height="110" rx="22" fill="#eef2ec" stroke="#8a9a7b" stroke-width="2"/>
+  <text x="1010" y="712" text-anchor="middle" font-size="23" fill="#22303a">Apple Health</text>
+  <text x="1010" y="746" text-anchor="middle" font-size="17" fill="#4a5660">Workout summary only</text>
+
+  <path d="M780 300 C 820 300, 820 250, 858 250" fill="none" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+  <path d="M858 420 C 820 420, 820 460, 782 460" fill="none" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+  <path d="M780 560 C 820 560, 820 577, 858 577" fill="none" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+  <path d="M780 740 C 820 740, 820 727, 858 727" fill="none" stroke="#8a9a7b" stroke-width="3" marker-end="url(#ahs)"/>
+  <line x1="1010" y1="322" x2="1010" y2="350" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+  <!-- legend -->
+  <g font-size="16" fill="#4a5660">
+    <line x1="330" y1="920" x2="380" y2="920" stroke="#4c6577" stroke-width="3"/>
+    <text x="392" y="926">MVP, building now</text>
+    <line x1="620" y1="920" x2="670" y2="920" stroke="#9aa8b2" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="682" y="926">Later phases</text>
+  </g>
+</svg>
