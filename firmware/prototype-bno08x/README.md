@@ -5,6 +5,21 @@ Test board for early data collection. **Not the final hardware.**
 The board has a BNO08x 9-axis IMU and streams its fused readings over Bluetooth LE.
 The scripts here run on a Mac/PC to read that stream.
 
+## Hardware (from a photo; confirm with the builder)
+
+Hand-soldered on a perfboard:
+
+| Part | Role |
+|------|------|
+| GY-BNO08X breakout (purple) | The motion sensor. Wired over I2C: VCC, GND, SCL, SDA |
+| ESP32-C3 SuperMini (black, USB-C, BOOT/RST buttons) | Microcontroller with Bluetooth LE; runs the firmware and streams the readings |
+| Li-ion charger/protection module (blue, USB-C, B+/B−, OUT+/OUT−) | Charges the battery and powers the board from it |
+| 2-pin screw terminal (red/black wires) | Battery connection |
+| Slide switch (top left) | Power on/off when running from the battery |
+
+Power it either from the ESP32's USB-C port (any USB charger or computer) or from a battery on the screw terminal with the switch on.
+The firmware running on the ESP32 isn't in this repo yet; add it here when available.
+
 | File | What it does |
 |------|--------------|
 | `reader.py` | Teammate's original script. Connects and prints every reading. |
