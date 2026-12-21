@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+
+# Node / web
+node_modules/
+dist/
+.env
+.env.*
+
+# Python / ML
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
