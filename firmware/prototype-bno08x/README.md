@@ -1,0 +1,54 @@
+# Prototype sensor: BNO08x over Bluetooth LE
+
+Test board for early data collection. **Not the final hardware.**
+
+The board has a BNO08x 9-axis IMU and streams its fused readings over Bluetooth LE.
+The scripts here run on a Mac/PC to read that stream.
+
+| File | What it does |
+|------|--------------|
+| `reader.py` | Teammate's original script. Connects and prints every reading. |
+| `record.py` | Same connection; saves readings to a CSV for training data (`ml/data/raw/`). |
+
+## Bluetooth protocol
+
+| | |
+|---|---|
+| Advertised name | `BNO08X-Tracker` |
+| Characteristic (notify) | `beb5483e-36e1-4688-b7f5-ea07361b26a8` |
+| Packet | 40 bytes = 10 × little-endian `float32` |
+
+Packet layout, in order:
+
+| # | Field | Meaning |
+|---|-------|---------|
+| 0–3 | `qi, qj, qk, qr` | Orientation quaternion (i, j, k, real) |
+| 4–6 | `ax, ay, az` | Linear acceleration (gravity removed), m/s² |
+| 7–9 | `gx, gy, gz` | Gyroscope, rad/s |
+
+The units are the BNO08x defaults; confirm them against the board's firmware when it is added to this folder.
+
+The iOS app's real sensor should use the same name, UUID and packet so it can replace
+`MockBarbellSensor` (see `ios/gimli/gimli/Sensor/BarbellSensor.swift`).
+
+## Run it
+
+```bash
+cd firmware/prototype-bno08x
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Watch the live stream:
+
+```bash
+python reader.py
+```
+
+Record a set for training (writes `ml/data/raw/<timestamp>_<exercise>_<lifter>.csv`):
+
+```bash
+python record.py --exercise bench_press --lifter hardik --weight 135
+```
+
+Press Ctrl+C to stop recording. macOS will ask to allow Bluetooth for Terminal the first time.
