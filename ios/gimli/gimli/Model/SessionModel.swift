@@ -26,7 +26,7 @@ final class SessionModel {
     /// Seconds of stillness after the last rep before the set is logged automatically.
     let autoLogAfter: TimeInterval = 4
 
-    private let sensor: BarbellSensor
+    let sensor: BarbellSensor
     private var counter = RepCounter()
     private var lastRepAt: Date?
     private let traceLength = 180   // ~6 s at 30 Hz

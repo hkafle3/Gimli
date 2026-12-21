@@ -4,6 +4,8 @@ import SwiftData
 struct TodayView: View {
     @Query(sort: \Workout.date, order: .reverse) private var workouts: [Workout]
     @State private var showingSession = false
+    @State private var showingSensorTest = false
+    @AppStorage("sensorSource") private var source: SensorSource = .demo
 
     private var thisWeek: [Workout] {
         let start = Calendar.current.dateInterval(of: .weekOfYear, for: .now)?.start ?? .distantPast
@@ -48,7 +50,10 @@ struct TodayView: View {
             }
         }
         .fullScreenCover(isPresented: $showingSession) {
-            SessionView()
+            SessionView(source: source)
+        }
+        .sheet(isPresented: $showingSensorTest) {
+            SensorTestView()
         }
     }
 
@@ -68,17 +73,27 @@ struct TodayView: View {
 
     private var sensorCard: some View {
         GlassCard {
-            HStack(spacing: 14) {
-                Circle()
-                    .fill(Color.gEmber)
-                    .frame(width: 9, height: 9)
-                    .shadow(color: .gEmber, radius: 6)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Barbell sensor")
-                        .font(.headline)
-                    Text("Demo mode: simulated lifts until the hardware is ready")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 14) {
+                    Circle()
+                        .fill(Color.gEmber)
+                        .frame(width: 9, height: 9)
+                        .shadow(color: .gEmber, radius: 6)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Barbell sensor")
+                            .font(.headline)
+                        Text(source == .demo ? "Demo: simulated lifts" : "Prototype board over Bluetooth")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Picker("Sensor", selection: $source) {
+                    ForEach(SensorSource.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                if source == .board {
+                    Button("Test sensor") { showingSensorTest = true }
+                        .buttonStyle(.glass)
                 }
             }
         }

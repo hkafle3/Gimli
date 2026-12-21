@@ -9,6 +9,17 @@ SwiftUI app (iOS 26+, iPhone). Open `ios/gimli/gimli.xcodeproj` in Xcode and pre
 - `Model/`: SwiftData models (`Workout`, `LiftSet`) and `SessionModel`, which runs a live session and logs a set by itself once the bar rests for 4 s.
 - `Views/`: Today, live Session and History screens, plus the shared theme (website palette, axe mark, glass cards).
 
+## Using the prototype board
+
+1. Power the board (USB or battery). Nothing to pair in iOS Settings.
+2. Run the app on a real iPhone (the Simulator has no Bluetooth).
+3. On Today, choose **Prototype board**, then **Test sensor**. Allow Bluetooth when asked.
+4. Once it says Connected, move the board up and down and watch the filtered bar-height line.
+   **Begin session** now counts reps from the board.
+
+Code: `Sensor/BLEBarbellSensor.swift` (connection), `Sensor/IMUReading.swift` (packet decoding and the
+first-pass filter that turns motion into bar height; tune it with recorded data).
+
 ## Before TestFlight
 
 - Set a real bundle ID (currently Xcode's placeholder) and your team under Signing & Capabilities.

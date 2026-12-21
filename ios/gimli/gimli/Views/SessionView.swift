@@ -6,7 +6,19 @@ import SwiftData
 struct SessionView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    @State private var session = SessionModel()
+    @State private var session: SessionModel
+
+    init(source: SensorSource = .demo) {
+        _session = State(initialValue: SessionModel(sensor: source.makeSensor()))
+    }
+
+    /// "Live · Demo sensor", or the board's connection state until it's streaming.
+    private var statusLabel: String {
+        if let board = session.sensor as? BLEBarbellSensor, !board.isConnected {
+            return board.statusText
+        }
+        return "Live · \(session.sensorName)"
+    }
 
     var body: some View {
         ZStack {
@@ -43,7 +55,7 @@ struct SessionView: View {
                     .fill(Color.gEmber)
                     .frame(width: 8, height: 8)
                     .shadow(color: .gEmber, radius: 5)
-                Text("Live · \(session.sensorName)")
+                Text(statusLabel)
                     .font(.subheadline.weight(.medium))
             }
             .padding(.horizontal, 14)

@@ -35,6 +35,7 @@
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "CODE_SIGN_STYLE": "Automatic",
         "INFOPLIST_KEY_CFBundleDisplayName": "Gimli",
+        "INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription": "Gimli connects to the sensor on your bar to count reps.",
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_PREVIEWS": "YES",
