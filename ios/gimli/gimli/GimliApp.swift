@@ -1,9 +1,12 @@
 import SwiftUI
+import SwiftData
 
-@main struct MyApp: App {
+@main
+struct GimliApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [Workout.self, LiftSet.self])
     }
 }
