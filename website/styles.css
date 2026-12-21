@@ -118,7 +118,7 @@ a { color: inherit; text-decoration: none; }
   width: var(--mark-w);
   margin-top: clamp(20px, 3vh, 36px);
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
   gap: 24px;
 }
@@ -138,6 +138,7 @@ a { color: inherit; text-decoration: none; }
   transition: background .3s ease, transform .3s ease;
 }
 .pill:hover { background: rgba(70, 105, 125, 0.45); transform: translateY(-1px); }
+.appstore { width: 24px; height: 24px; flex: none; }
 .pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .ember {
