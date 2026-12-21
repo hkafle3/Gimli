@@ -53,13 +53,11 @@ struct TodayView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            AxeMark()
+        HStack(alignment: .center) {
+            GimliWordmark()
                 .fill(.white)
-                .frame(width: 22, height: 30)
-            Text("gimli")
-                .font(.system(size: 40, weight: .thin))
-                .foregroundStyle(.white)
+                .frame(width: 118, height: 66)
+                .accessibilityLabel("gimli")
             Spacer()
             Text(Date.now, format: .dateTime.weekday(.wide).day().month())
                 .font(.subheadline)

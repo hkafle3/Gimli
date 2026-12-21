@@ -63,25 +63,57 @@ struct MistBackground: View {
     ]
 }
 
-/// The Gimli mark: a double-bit axe head on a short haft (matches the website favicon).
-struct AxeMark: Shape {
+/// The Gimli wordmark, drawn exactly like the website's: thin geometric letters
+/// with a double-bit axe for each i's dot. Use `.fill(...)`; keep a ~1.8 : 1 frame.
+struct GimliWordmark: Shape {
+    /// Stroke weight in wordmark units (the website uses 9 at large sizes; thicker reads better small).
+    var weight: CGFloat = 12
+
     func path(in rect: CGRect) -> Path {
-        // Drawn in a 46 × 61 box: x from -23 to 23, y from -21 to 40.
-        let s = min(rect.width / 46, rect.height / 61)
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: rect.midX + x * s, y: rect.midY + (y - 9.5) * s)
-        }
-        var path = Path()
-        for side in [-1.0, 1.0] as [CGFloat] {
-            path.move(to: p(3 * side, -4))
-            path.addCurve(to: p(12.5 * side, -16), control1: p(8 * side, -4.5), control2: p(11 * side, -9))
-            path.addQuadCurve(to: p(12.5 * side, 16), control: p(23 * side, 0))
-            path.addCurve(to: p(3 * side, 4), control1: p(11 * side, 9), control2: p(8 * side, 4.5))
-            path.closeSubpath()
-        }
-        path.addRect(CGRect(origin: p(-3, -21), size: CGSize(width: 6 * s, height: 61 * s)))
-        return path
+        // Drawn in the website's SVG space: viewBox -12 14 462 256.
+        var letters = Path()
+        letters.addEllipse(in: CGRect(x: 0, y: 100, width: 100, height: 100))           // g bowl
+        letters.move(to: CGPoint(x: 100, y: 100))                                         // g stem + hook
+        letters.addLine(to: CGPoint(x: 100, y: 212))
+        letters.addArc(center: CGPoint(x: 55.92, y: 214.84), radius: 46,
+                       startAngle: .degrees(-3.7), endAngle: .degrees(164), clockwise: false)
+        letters.move(to: CGPoint(x: 145, y: 100)); letters.addLine(to: CGPoint(x: 145, y: 200))   // i
+        letters.move(to: CGPoint(x: 185, y: 200)); letters.addLine(to: CGPoint(x: 185, y: 100))   // m
+        letters.move(to: CGPoint(x: 185, y: 140))
+        letters.addArc(center: CGPoint(x: 225, y: 140), radius: 40, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+        letters.addLine(to: CGPoint(x: 265, y: 200))
+        letters.move(to: CGPoint(x: 265, y: 140))
+        letters.addArc(center: CGPoint(x: 305, y: 140), radius: 40, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+        letters.addLine(to: CGPoint(x: 345, y: 200))
+        letters.move(to: CGPoint(x: 385, y: 20)); letters.addLine(to: CGPoint(x: 385, y: 200))    // l
+        letters.move(to: CGPoint(x: 425, y: 100)); letters.addLine(to: CGPoint(x: 425, y: 200))   // i
+
+        var mark = letters.strokedPath(StrokeStyle(lineWidth: weight, lineCap: .butt))
+        mark.addPath(Self.axe, transform: CGAffineTransform(translationX: 145, y: 60))
+        mark.addPath(Self.axe, transform: CGAffineTransform(translationX: 425, y: 60))
+
+        let s = min(rect.width / 462, rect.height / 256)
+        let dx = rect.midX - 462 * s / 2, dy = rect.midY - 256 * s / 2
+        return mark.applying(
+            CGAffineTransform(translationX: 12, y: -14)
+                .concatenating(CGAffineTransform(scaleX: s, y: s))
+                .concatenating(CGAffineTransform(translationX: dx, y: dy))
+        )
     }
+
+    /// Double-bit axe head on a short haft, centred on the i's stem.
+    static let axe: Path = {
+        var p = Path()
+        for side in [-1.0, 1.0] as [CGFloat] {
+            p.move(to: CGPoint(x: 3 * side, y: -4))
+            p.addCurve(to: CGPoint(x: 12.5 * side, y: -16), control1: CGPoint(x: 8 * side, y: -4.5), control2: CGPoint(x: 11 * side, y: -9))
+            p.addQuadCurve(to: CGPoint(x: 12.5 * side, y: 16), control: CGPoint(x: 23 * side, y: 0))
+            p.addCurve(to: CGPoint(x: 3 * side, y: 4), control1: CGPoint(x: 11 * side, y: 9), control2: CGPoint(x: 8 * side, y: 4.5))
+            p.closeSubpath()
+        }
+        p.addRect(CGRect(x: -3, y: -21, width: 6, height: 33))
+        return p
+    }()
 }
 
 /// Glass card used across the app.

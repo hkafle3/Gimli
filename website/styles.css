@@ -164,18 +164,6 @@ a { color: inherit; text-decoration: none; }
   border-radius: 16px;
   line-height: 1;
 }
-.badge { position: relative; overflow: hidden; }
-.badge::after {
-  content: "";
-  position: absolute;
-  left: 18px; right: 18px; bottom: 6px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.85);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform .4s cubic-bezier(.2,.7,.2,1);
-}
-.badge:hover::after, .badge:focus-visible::after { transform: scaleX(1); }
 .apple { width: 26px; height: 30px; fill: currentColor; flex: none; }
 .badge-text { display: flex; flex-direction: column; gap: 3px; text-align: left; }
 .badge-text small { font-size: 12px; letter-spacing: 0.02em; opacity: 0.9; }
