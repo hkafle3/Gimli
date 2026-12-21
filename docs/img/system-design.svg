@@ -28,7 +28,7 @@
   <line x1="245" y1="286" x2="245" y2="262" stroke="#c07a4f" stroke-width="2"/>
   <text x="245" y="256" text-anchor="middle" font-size="15" fill="#c07a4f">sensor at the collar</text>
   <text x="190" y="372" text-anchor="middle" font-size="17" fill="#4a5660">One per bar, fixed by the gym.</text>
-  <text x="190" y="398" text-anchor="middle" font-size="17" fill="#4a5660">Motion + orientation, 100+ /s</text>
+  <text x="190" y="398" text-anchor="middle" font-size="17" fill="#4a5660">NFC tag, tap a phone to Connect</text>
 
   <rect x="40" y="446" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
   <text x="190" y="486" text-anchor="middle" font-size="23" fill="#22303a">Dumbbell sensors</text>
@@ -36,9 +36,9 @@
   <text x="190" y="548" text-anchor="middle" font-size="17" fill="#4a5660">One in each handle, same chip</text>
 
   <rect x="40" y="600" width="300" height="130" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
-  <text x="190" y="640" text-anchor="middle" font-size="23" fill="#22303a">Wrist band</text>
+  <text x="190" y="640" text-anchor="middle" font-size="23" fill="#22303a">Apple Watch or band</text>
   <text x="190" y="666" text-anchor="middle" font-size="16" fill="#8a9a7b" letter-spacing="2">PHASE 3</text>
-  <text x="190" y="702" text-anchor="middle" font-size="17" fill="#4a5660">Who is lifting, heart rate, machines</text>
+  <text x="190" y="702" text-anchor="middle" font-size="17" fill="#4a5660">Confirms who is lifting, heart rate</text>
 
   <!-- arrows to phone -->
   <path d="M340 297 C 380 297, 380 330, 418 330" fill="none" stroke="#4c6577" stroke-width="3" marker-end="url(#ah)"/>
@@ -52,31 +52,30 @@
   <rect x="560" y="198" width="80" height="18" rx="9" fill="#1b2329"/>
   <text x="600" y="252" text-anchor="middle" font-size="22" fill="#e9eef1">Gimli app</text>
   <g font-size="18">
-    <rect x="456" y="276" width="288" height="72" rx="14" fill="#2e3e49"/>
-    <text x="474" y="306" fill="#e9eef1">1  Receive</text>
-    <text x="474" y="332" fill="#a9b8c2" font-size="15">raw motion packets from the bar</text>
-    <rect x="456" y="362" width="288" height="72" rx="14" fill="#2e3e49"/>
-    <text x="474" y="392" fill="#e9eef1">2  Clean</text>
-    <text x="474" y="418" fill="#a9b8c2" font-size="15">filter noise, remove gravity, align axes</text>
-    <rect x="456" y="448" width="288" height="72" rx="14" fill="#2e3e49"/>
-    <text x="474" y="478" fill="#e9eef1">3  Find reps and sets</text>
-    <text x="474" y="504" fill="#a9b8c2" font-size="15">split the stream into each lift</text>
-    <rect x="456" y="534" width="288" height="72" rx="14" fill="#2e3e49"/>
-    <text x="474" y="564" fill="#e9eef1">4  Name the lift</text>
-    <text x="474" y="590" fill="#a9b8c2" font-size="15">squat, bench, deadlift, row, ...</text>
-    <rect x="456" y="620" width="288" height="72" rx="14" fill="#3a4a3c"/>
-    <text x="474" y="650" fill="#e9eef1">5  Read the form</text>
-    <text x="474" y="676" fill="#c3d0b5" font-size="15">bar path, tilt, tempo, speed loss</text>
-    <rect x="456" y="706" width="288" height="72" rx="14" fill="#2e3e49"/>
-    <text x="474" y="736" fill="#e9eef1">6  Show and save</text>
-    <text x="474" y="762" fill="#a9b8c2" font-size="15">live cues, history, progress</text>
-  </g>
-  <g stroke="#6f8ea3" stroke-width="2">
-    <line x1="600" y1="348" x2="600" y2="362"/><line x1="600" y1="434" x2="600" y2="448"/>
-    <line x1="600" y1="520" x2="600" y2="534"/><line x1="600" y1="606" x2="600" y2="620"/>
-    <line x1="600" y1="692" x2="600" y2="706"/>
-  </g>
-  <text x="600" y="818" text-anchor="middle" font-size="15" fill="#a9b8c2" font-style="italic">all of this runs on the phone, offline</text>
+    <rect x="456" y="268" width="288" height="66" rx="14" fill="#3a4a3c"/>
+    <text x="474" y="296" fill="#e9eef1">1  Connect</text>
+    <text x="474" y="320" fill="#c3d0b5" font-size="15">tap on the bar, or confirm the prompt</text>
+    <rect x="456" y="342" width="288" height="66" rx="14" fill="#2e3e49"/>
+    <text x="474" y="370" fill="#e9eef1">2  Receive</text>
+    <text x="474" y="394" fill="#a9b8c2" font-size="15">raw motion packets from the bar</text>
+    <rect x="456" y="416" width="288" height="66" rx="14" fill="#2e3e49"/>
+    <text x="474" y="444" fill="#e9eef1">3  Clean</text>
+    <text x="474" y="468" fill="#a9b8c2" font-size="15">filter noise, remove gravity, align axes</text>
+    <rect x="456" y="490" width="288" height="66" rx="14" fill="#2e3e49"/>
+    <text x="474" y="518" fill="#e9eef1">4  Find reps and sets</text>
+    <text x="474" y="542" fill="#a9b8c2" font-size="15">split the stream into each lift</text>
+    <rect x="456" y="564" width="288" height="66" rx="14" fill="#2e3e49"/>
+    <text x="474" y="592" fill="#e9eef1">5  Name the lift</text>
+    <text x="474" y="616" fill="#a9b8c2" font-size="15">squat, bench, deadlift, row, ...</text>
+    <rect x="456" y="638" width="288" height="66" rx="14" fill="#3a4a3c"/>
+    <text x="474" y="666" fill="#e9eef1">6  Read the form</text>
+    <text x="474" y="690" fill="#c3d0b5" font-size="15">bar path, tilt, tempo, speed loss</text>
+    <rect x="456" y="712" width="288" height="66" rx="14" fill="#2e3e49"/>
+    <text x="474" y="740" fill="#e9eef1">7  Show and save</text>
+    <text x="474" y="764" fill="#a9b8c2" font-size="15">live cues, history, progress</text>
+    </g>
+  <g stroke="#6f8ea3" stroke-width="2"><line x1="600" y1="334" x2="600" y2="342"/><line x1="600" y1="408" x2="600" y2="416"/><line x1="600" y1="482" x2="600" y2="490"/><line x1="600" y1="556" x2="600" y2="564"/><line x1="600" y1="630" x2="600" y2="638"/><line x1="600" y1="704" x2="600" y2="712"/></g>
+  <text x="600" y="826" text-anchor="middle" font-size="15" fill="#a9b8c2" font-style="italic">all of this runs on the phone, offline</text>
 
   <!-- column 3: cloud -->
   <rect x="860" y="172" width="300" height="150" rx="22" fill="#ffffff" stroke="#9aa8b2" stroke-width="2" stroke-dasharray="9 7"/>
