@@ -2,7 +2,7 @@
 
 Static landing page (plain HTML + CSS, no build step). Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that touches `website/`.
 
-Live: https://hkafle3.github.io/Gimli/
+Live: https://gimli-labs.github.io/Gimli/
 
 Preview locally:
 
